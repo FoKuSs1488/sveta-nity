@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Створити новий пост{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 style="border-bottom: 2px solid #f3c200; padding-bottom: 10px;">🛠 ПІДГОТОВКА СПОРЯДЖЕННЯ (НОВИЙ ПОСТ)</h2>
+    
+    <form action="{{ url_for('add_post') }}" method="post" style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+        
+        <div style="display: flex; flex-direction: column;">
+            <label style="color: #f3c200; font-weight: bold; margin-bottom: 5px;">ВИБЕРІТЬ РОЗДІЛ:</label>
+            <select name="section" style="background: #1c1c1c; color: #fff; border: 1px solid #f3c200; padding: 10px; font-family: 'Oswald', sans-serif;">
+                {% for section in sections %}
+                    <option value="{{ section.id }}">{{ section.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+            <label style="color: #f3c200; font-weight: bold; margin-bottom: 5px;">ТЕКСТ ПОВІДОМЛЕННЯ:</label>
+            <textarea name="text" rows="5" placeholder="Напишіть щось про зброю чи карти..." style="background: #1c1c1c; color: #fff; border: 1px solid #f3c200; padding: 10px; font-family: 'Segoe UI', sans-serif; resize: none;"></textarea>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+            <label style="color: #f3c200; font-weight: bold; margin-bottom: 5px;">ПОСИЛАННЯ НА ЗОБРАЖЕННЯ (URL):</label>
+            <input type="text" name="image" placeholder="https://example.com/image.jpg" style="background: #1c1c1c; color: #fff; border: 1px solid #f3c200; padding: 10px;">
+        </div>
+
+        <button type="submit" class="add-btn" style="border: none; cursor: pointer; width: 100%; margin: 10px 0;">
+            🚀 ОПУБЛІКУВАТИ У БЛОЗІ
+        </button>
+        
+        <a href="{{ url_for('index') }}" style="color: #aaa; text-align: center; text-decoration: none; font-size: 14px;">← Скасувати та повернутися назад</a>
+    </form>
+</div>
+{% endblock %}
