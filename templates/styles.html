@@ -1,0 +1,123 @@
+<style>
+    :root {
+        --primary: #f3c200;
+        --bg-dark: #0b0c10;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Курсор-приціл: ставимо на весь сайт */
+    * {
+        cursor: crosshair !important;
+    }
+
+    /* Ефект ліній монітора */
+    body::after {
+        content: " ";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                    linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+        background-size: 100% 4px, 3px 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.3;
+    }
+
+    body {
+        background-color: var(--bg-dark);
+        background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                          url('https://wstatic-prod.pubg.com/web/static/img/share/pubg-og.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+        color: #ffffff;
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    header {
+        background: rgba(15, 15, 15, 0.98);
+        border-bottom: 4px solid var(--primary);
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    header h1 a {
+        color: var(--primary);
+        text-decoration: none;
+        font-family: 'Oswald', sans-serif;
+        font-size: 45px;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 15px;
+        font-family: 'Oswald', sans-serif;
+        text-transform: uppercase;
+        transition: var(--transition);
+    }
+
+    nav a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 25px;
+        background: rgba(0, 0, 0, 0.75);
+        border: 1px solid #222;
+    }
+
+    /* Картка посту */
+    .pubg-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 5px solid var(--primary);
+        padding: 25px;
+        margin-bottom: 30px;
+        position: relative;
+        transition: var(--transition);
+    }
+
+    .pubg-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        transform: translateX(10px);
+    }
+
+    .add-btn {
+        background: var(--primary);
+        color: #000 !important;
+        padding: 12px 25px;
+        text-decoration: none;
+        font-weight: bold;
+        display: table;
+        margin: 0 auto 30px;
+        font-family: 'Oswald', sans-serif;
+        clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+    }
+    /* Стиль для ігрового режиму курсора */
+    body.game-mode, body.game-mode * {
+    cursor: crosshair !important;
+    }
+
+    /* Стиль для самої кнопки-перемикача */
+    #cursor-trigger {
+    position: fixed;
+    top: 5px;
+    right: 5px;
+    z-index: 10005;
+    opacity: 0.15; /* Ледь помітна */
+    transition: 0.3s;
+    padding: 10px;
+    }
+
+    #cursor-trigger:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--primary));
+    }
+
+</style>

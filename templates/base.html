@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}PUBG MOBILE{% endblock %}</title>
-
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
-
     <style>
         body {
             background-color: #0b0c10;
@@ -18,113 +16,124 @@
             margin: 0;
             line-height: 1.6;
         }
-
         header {
             background: rgba(20, 20, 20, 0.95);
             border-bottom: 4px solid #f3c200;
             padding: 25px 0;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
         }
+        header h1 a { color: #f3c200; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 40px; letter-spacing: 5px; text-transform: uppercase; }
+        nav { margin-top: 15px; }
+        nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: bold; text-transform: uppercase; }
+        nav a:hover { color: #f3c200; }
 
-        /* Стиль назви PUBG MOBILE */
-        header h1 {
-            margin: 0;
-            font-family: 'Oswald', sans-serif;
-            font-size: 55px; /* Великий розмір */
-            font-style: italic; /* Нахил для динаміки */
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
+        .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: rgba(0, 0, 0, 0.7); border: 1px solid #333; border-radius: 5px; }
 
-        header h1 a {
-            color: #f3c200;
-            text-decoration: none;
-            /* Потужна тінь для ефекту об'єму */
-            text-shadow: 3px 3px 0px #000, 0px 0px 20px rgba(243, 194, 0, 0.5);
-            transition: 0.3s;
-        }
-
-        header h1 a:hover {
-            color: #ffffff;
-            text-shadow: 3px 3px 0px #f3c200, 0px 0px 30px rgba(255, 255, 255, 0.4);
-        }
-
-        nav {
-            margin-top: 10px;
-        }
-
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 16px;
-            font-family: 'Oswald', sans-serif;
-            transition: 0.3s;
-            letter-spacing: 1px;
-        }
-
-        nav a:hover {
-            color: #f3c200;
-        }
-
+        /* Клас для кнопки створення */
         .add-btn {
-            background: #f3c200;
-            color: #000 !important;
-            padding: 12px 25px;
-            text-decoration: none;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin: 20px auto;
-            display: table;
-            font-family: 'Oswald', sans-serif;
-            clip-path: polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%);
-            transition: 0.2s;
+            background: #f3c200; color: #000 !important; padding: 12px 25px; text-decoration: none;
+            font-weight: 900; text-transform: uppercase; margin: 20px auto; display: table;
+            font-family: 'Oswald', sans-serif; clip-path: polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%);
         }
 
-        .add-btn:hover {
-            background: #ffffff;
-            transform: scale(1.05);
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid #333;
-            border-radius: 5px;
-        }
-
-        h2 {
-            color: #f3c200;
-            text-transform: uppercase;
-            font-family: 'Oswald', sans-serif;
+        .role-card:hover {
+            transform: translateY(-10px);
+            background: rgba(243, 194, 0, 0.1) !important;
+            border-color: #f3c200 !important;
+            box-shadow: 0 0 30px rgba(243, 194, 0, 0.2);
         }
     </style>
 </head>
 <body>
 
+<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1a1a1a 0%, #000 100%); z-index: 1000000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="color: #f3c200; font-size: 12px; letter-spacing: 5px; margin-bottom: 10px;">SYSTEM CHECK: ONLINE</h2>
+        <h1 style="color: #fff; font-size: 45px; letter-spacing: 10px; text-transform: uppercase; margin: 0;">IDENTIFY YOURSELF</h1>
+    </div>
+    <div style="display: flex; gap: 30px;">
+        <div onclick="selectRole('GUEST')" class="role-card" style="width: 200px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); text-align: center; cursor: pointer; transition: 0.3s; background: rgba(255,255,255,0.02);">
+            <h3 style="color: #fff; margin: 0;">GUEST</h3>
+        </div>
+        <div onclick="selectRole('AUTHOR')" class="role-card" style="width: 200px; padding: 30px; border: 1px solid #f3c200; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(243, 194, 0, 0.05);">
+            <h3 style="color: #f3c200; margin: 0;">AUTHOR</h3>
+        </div>
+    </div>
+</div>
+
 <header>
     <h1><a href="{{ url_for('index') }}">PUBG MOBILE</a></h1>
     <nav>
+        <a href="{{ url_for('index') }}">Головна</a>
         {% for section in sections %}
-            <a href="{{ url_for('section_page', section_slug=section.slug) }}">
-                {{ section.name }}
-            </a>
-        {% else %}
-            <span style="color: #666;">Розділів поки немає</span>
+            <a href="{{ url_for('section_page', section_slug=section.slug) }}">{{ section.name }}</a>
         {% endfor %}
     </nav>
 </header>
 
 <div class="container">
-    <a href="{{ url_for('add_post') }}" class="add-btn">➕ Створити новий пост</a>
-
+    <a href="{{ url_for('add_post') }}" id="main-add-btn" class="add-btn">+ СТВОРИТИ НОВИЙ ЗВІТ</a>
     {% block content %}{% endblock %}
 </div>
 
+<div id="cursor-trigger" style="position: fixed; top: 10px; right: 10px; z-index: 10000; opacity: 0.2; cursor: pointer; padding: 10px;">
+    <img src="https://img.icons8.com/ios-filled/25/f3c200/settings.png" alt="opt">
+</div>
+
+<script>
+    // Функція перевірки прав
+    function applyPermissions() {
+        const role = sessionStorage.getItem('site_role');
+        const addBtn = document.getElementById('main-add-btn');
+        const deleteBtns = document.querySelectorAll('.delete-action');
+
+        if (role === 'GUEST') {
+            if (addBtn) addBtn.style.display = 'none';
+            deleteBtns.forEach(btn => btn.style.display = 'none');
+        } else {
+            if (addBtn) addBtn.style.display = 'table';
+            deleteBtns.forEach(btn => btn.style.display = 'inline');
+        }
+    }
+
+    function selectRole(role) {
+        sessionStorage.setItem('site_role', role);
+        const overlay = document.getElementById('login-overlay');
+        overlay.style.transition = "1s";
+        overlay.style.opacity = "0";
+        setTimeout(() => {
+            overlay.style.display = "none";
+            applyPermissions();
+        }, 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (sessionStorage.getItem('site_role')) {
+            document.getElementById('login-overlay').style.display = "none";
+            applyPermissions();
+        }
+
+        // Логіка курсору
+        const trigger = document.getElementById('cursor-trigger');
+        const styleId = 'game-cursor-style';
+        function toggleCursor(enable) {
+            let styleTag = document.getElementById(styleId);
+            if (enable) {
+                if (!styleTag) {
+                    styleTag = document.createElement('style');
+                    styleTag.id = styleId;
+                    styleTag.innerHTML = `* { cursor: crosshair !important; }`;
+                    document.head.appendChild(styleTag);
+                }
+            } else if (styleTag) styleTag.remove();
+        }
+        if (localStorage.getItem('pubg_cursor') === 'active') toggleCursor(true);
+        trigger.onclick = () => {
+            const active = localStorage.getItem('pubg_cursor') === 'active';
+            localStorage.setItem('pubg_cursor', active ? 'inactive' : 'active');
+            toggleCursor(!active);
+        };
+    });
+</script>
 </body>
 </html>

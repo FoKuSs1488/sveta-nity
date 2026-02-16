@@ -1,60 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.name }} | PUBG MOBILE{% endblock %}
-
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f3c200; padding-bottom: 10px; margin-bottom: 30px;">
-    <h2 style="margin: 0; font-family: 'Oswald', sans-serif;">РОЗДІЛ: {{ section.name }}</h2>
-    <span style="color: #f3c200; font-weight: bold; font-family: 'Oswald', sans-serif; letter-spacing: 1px;">
-        STATUS: ACTIVE
-    </span>
-</div>
+<h1 style="font-family: 'Oswald', sans-serif; color: #f3c200; text-transform: uppercase;">
+    {{ section.name }}
+</h1>
 
-{% for post in posts %}
-    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid #333; padding: 25px; margin-bottom: 40px; border-radius: 5px; position: relative; box-shadow: 10px 10px 20px rgba(0,0,0,0.5);">
+<div class="posts-list">
+    {% for post in posts %}
+    <div class="pubg-card" style="background: rgba(20,20,20,0.8); border: 1px solid #333; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
 
-        <div style="position: absolute; top: 0; left: 0; width: 10px; height: 100%; background: #f3c200;"></div>
+        <h3 style="color: #f3c200; margin-top: 0; font-family: 'Oswald', sans-serif;">{{ post.title if post.title else "ЗВІТ ОБ'ЄКТА" }}</h3>
 
-        <p style="font-size: 19px; line-height: 1.6; color: #e0e0e0; margin-bottom: 20px;">
-            {{ post.text }}
-        </p>
+        <p style="color: #ccc; margin-top: 10px; white-space: pre-line; line-height: 1.6;">{{ post.text }}</p>
 
         {% if post.image %}
-            <div style="margin-top: 15px; border: 2px solid #222; overflow: hidden; border-radius: 3px;">
-                <img src="{{ post.image }}" style="width: 100%; display: block; filter: brightness(0.9); transition: 0.5s;"
-                     onmouseover="this.style.filter='brightness(1.1)'"
-                     onmouseout="this.style.filter='brightness(0.9)'"
-                     alt="Intelligence Data">
-            </div>
+            <img src="{{ post.image }}" alt="post image" style="max-width: 100%; border: 1px solid #444; margin: 15px 0; display: block; border-radius: 3px;">
         {% endif %}
 
-        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; padding-top: 15px;">
-            <div style="color: #777; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
-                <span style="color: #f3c200;">[ DATE ]:</span> {{ post.created_at }}
-            </div>
+        <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 10px;">
+            <small style="color: #666; font-size: 10px;">DATA ID: {{ post.id }}</small>
 
             <a href="{{ url_for('delete_post', post_id=post.id) }}"
-               onclick="return confirm('УВАГА: Видалити ці дані з бази?')"
-               style="color: #ff4444; text-decoration: none; font-size: 12px; font-weight: bold; border: 1px solid #ff4444; padding: 6px 12px; border-radius: 2px; transition: 0.3s; font-family: 'Oswald', sans-serif;">
-                🗑 ВИДАЛИТИ
+               class="delete-action"
+               style="color: #ff4444; text-decoration: none; font-size: 12px; font-weight: bold; text-transform: uppercase;"
+               onclick="return confirm('Видалити цей звіт?')">
+               [ Видалити ]
             </a>
         </div>
     </div>
-{% else %}
-    <div style="text-align: center; padding: 50px; border: 1px dashed #444; color: #666;">
-        <p style="font-size: 18px; font-family: 'Oswald', sans-serif;">У ЦЬОМУ СЕКТОРІ ПОКИ ПОРОЖНЬО...</p>
-        <p>Використайте кнопку "Створити пост", щоб додати розвіддані.</p>
-    </div>
-{% endfor %}
+    {% endfor %}
+</div>
 
 <style>
-    /* Анімація появи постів */
-    div[style*="background: rgba(255, 255, 255, 0.03)"] {
-        animation: fadeIn 0.8s ease-out;
+    .pubg-card {
+        transition: 0.3s;
     }
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+    .pubg-card:hover {
+        border-color: #f3c200;
+        background: rgba(30,30,30,0.9);
+        transform: scale(1.005);
     }
 </style>
 {% endblock %}
