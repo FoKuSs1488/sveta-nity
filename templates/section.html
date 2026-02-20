@@ -1,44 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1 style="font-family: 'Oswald', sans-serif; color: #f3c200; text-transform: uppercase;">
+<h1 style="font-family: 'Oswald'; color: #f3c200; text-transform: uppercase; border-left: 5px solid #f3c200; padding-left: 15px;">
     {{ section.name }}
 </h1>
 
 <div class="posts-list">
     {% for post in posts %}
-    <div class="pubg-card" style="background: rgba(20,20,20,0.8); border: 1px solid #333; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+    <div class="pubg-card">
+        <div class="post-options">
+            <button class="dots-btn">⋮</button>
+            <div class="options-content">
+                <a href="{{ url_for('delete_post', post_id=post.id) }}" class="delete-link" onclick="return confirm('Видалити?')">🗑 ВИДАЛИТИ</a>
+            </div>
+        </div>
 
-        <h3 style="color: #f3c200; margin-top: 0; font-family: 'Oswald', sans-serif;">{{ post.title if post.title else "ЗВІТ ОБ'ЄКТА" }}</h3>
-
-        <p style="color: #ccc; margin-top: 10px; white-space: pre-line; line-height: 1.6;">{{ post.text }}</p>
+        <h3 style="color: #f3c200; margin-top: 0; font-family: 'Oswald'; uppercase;">ЗВІТ #{{ post.id }}</h3>
+        <p style="white-space: pre-line; color: #ddd;">{{ post.text }}</p>
 
         {% if post.image %}
-            <img src="{{ post.image }}" alt="post image" style="max-width: 100%; border: 1px solid #444; margin: 15px 0; display: block; border-radius: 3px;">
+            <img src="{{ post.image }}" style="max-width: 100%; border: 1px solid #444; margin-top: 15px;">
         {% endif %}
-
-        <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 10px;">
-            <small style="color: #666; font-size: 10px;">DATA ID: {{ post.id }}</small>
-
-            <a href="{{ url_for('delete_post', post_id=post.id) }}"
-               class="delete-action"
-               style="color: #ff4444; text-decoration: none; font-size: 12px; font-weight: bold; text-transform: uppercase;"
-               onclick="return confirm('Видалити цей звіт?')">
-               [ Видалити ]
-            </a>
-        </div>
     </div>
     {% endfor %}
 </div>
-
-<style>
-    .pubg-card {
-        transition: 0.3s;
-    }
-    .pubg-card:hover {
-        border-color: #f3c200;
-        background: rgba(30,30,30,0.9);
-        transform: scale(1.005);
-    }
-</style>
 {% endblock %}

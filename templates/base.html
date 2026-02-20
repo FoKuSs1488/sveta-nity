@@ -4,135 +4,101 @@
     <meta charset="UTF-8">
     <title>{% block title %}PUBG MOBILE{% endblock %}</title>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #0b0c10;
-            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
-                              url('https://wstatic-prod.pubg.com/web/static/img/share/pubg-og.jpg');
-            background-size: cover;
-            background-attachment: fixed;
-            color: #ffffff;
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            line-height: 1.6;
-        }
-        header {
-            background: rgba(20, 20, 20, 0.95);
-            border-bottom: 4px solid #f3c200;
-            padding: 25px 0;
-            text-align: center;
-        }
-        header h1 a { color: #f3c200; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 40px; letter-spacing: 5px; text-transform: uppercase; }
-        nav { margin-top: 15px; }
-        nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: bold; text-transform: uppercase; }
-        nav a:hover { color: #f3c200; }
-
-        .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: rgba(0, 0, 0, 0.7); border: 1px solid #333; border-radius: 5px; }
-
-        /* Клас для кнопки створення */
-        .add-btn {
-            background: #f3c200; color: #000 !important; padding: 12px 25px; text-decoration: none;
-            font-weight: 900; text-transform: uppercase; margin: 20px auto; display: table;
-            font-family: 'Oswald', sans-serif; clip-path: polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%);
-        }
-
-        .role-card:hover {
-            transform: translateY(-10px);
-            background: rgba(243, 194, 0, 0.1) !important;
-            border-color: #f3c200 !important;
-            box-shadow: 0 0 30px rgba(243, 194, 0, 0.2);
-        }
-    </style>
+    {% include 'styles.html' %}
 </head>
 <body>
 
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1a1a1a 0%, #000 100%); z-index: 1000000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif;">
-    <div style="text-align: center; margin-bottom: 40px;">
-        <h2 style="color: #f3c200; font-size: 12px; letter-spacing: 5px; margin-bottom: 10px;">SYSTEM CHECK: ONLINE</h2>
-        <h1 style="color: #fff; font-size: 45px; letter-spacing: 10px; text-transform: uppercase; margin: 0;">IDENTIFY YOURSELF</h1>
-    </div>
-    <div style="display: flex; gap: 30px;">
-        <div onclick="selectRole('GUEST')" class="role-card" style="width: 200px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); text-align: center; cursor: pointer; transition: 0.3s; background: rgba(255,255,255,0.02);">
-            <h3 style="color: #fff; margin: 0;">GUEST</h3>
-        </div>
-        <div onclick="selectRole('AUTHOR')" class="role-card" style="width: 200px; padding: 30px; border: 1px solid #f3c200; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(243, 194, 0, 0.05);">
-            <h3 style="color: #f3c200; margin: 0;">AUTHOR</h3>
-        </div>
+<canvas id="digital-rain" style="position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.1;"></canvas>
+
+<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <h1 style="color: #f3c200; font-family: 'Oswald'; font-size: 50px;">ACCESS REQUIRED</h1>
+    <div style="display: flex; gap: 20px;">
+        <button onclick="selectRole('GUEST')" style="padding: 15px 40px; cursor: pointer; background: transparent; border: 1px solid #fff; color: #fff; font-family: 'Oswald';">GUEST</button>
+        <button onclick="selectRole('AUTHOR')" style="padding: 15px 40px; cursor: pointer; background: #f3c200; border: none; font-weight: bold; font-family: 'Oswald';">AUTHOR</button>
     </div>
 </div>
 
-<header>
-    <h1><a href="{{ url_for('index') }}">PUBG MOBILE</a></h1>
-    <nav>
-        <a href="{{ url_for('index') }}">Головна</a>
+<header style="text-align: center; padding: 25px; border-bottom: 4px solid #f3c200; background: rgba(10,10,10,0.9);">
+    <h1><a href="{{ url_for('index') }}" style="color: #f3c200; text-decoration: none; font-family: 'Oswald'; font-size: 35px; letter-spacing: 5px;">PUBG MOBILE</a></h1>
+    <nav style="margin-top: 15px;">
+        <a href="{{ url_for('index') }}" style="color: #f3c200; text-decoration: none; margin: 0 15px; font-family: 'Oswald'; text-transform: uppercase; border: 1px solid #f3c200; padding: 5px 15px;">ГОЛОВНА</a>
         {% for section in sections %}
-            <a href="{{ url_for('section_page', section_slug=section.slug) }}">{{ section.name }}</a>
+            <a href="{{ url_for('section_page', section_slug=section.slug) }}" style="color: #fff; text-decoration: none; margin: 0 15px; font-family: 'Oswald'; text-transform: uppercase;">{{ section.name }}</a>
         {% endfor %}
     </nav>
 </header>
 
 <div class="container">
-    <a href="{{ url_for('add_post') }}" id="main-add-btn" class="add-btn">+ СТВОРИТИ НОВИЙ ЗВІТ</a>
+    <a href="{{ url_for('add_post') }}" id="main-add-btn" class="add-btn">+ СТВОРИТИ ЗВІТ</a>
     {% block content %}{% endblock %}
 </div>
 
-<div id="cursor-trigger" style="position: fixed; top: 10px; right: 10px; z-index: 10000; opacity: 0.2; cursor: pointer; padding: 10px;">
-    <img src="https://img.icons8.com/ios-filled/25/f3c200/settings.png" alt="opt">
-</div>
+<div id="back-to-top">↑</div>
+<div id="cursor-trigger">⚙️</div>
 
 <script>
-    // Функція перевірки прав
+    // 1. Система дозволів
     function applyPermissions() {
         const role = sessionStorage.getItem('site_role');
-        const addBtn = document.getElementById('main-add-btn');
-        const deleteBtns = document.querySelectorAll('.delete-action');
-
-        if (role === 'GUEST') {
-            if (addBtn) addBtn.style.display = 'none';
-            deleteBtns.forEach(btn => btn.style.display = 'none');
-        } else {
-            if (addBtn) addBtn.style.display = 'table';
-            deleteBtns.forEach(btn => btn.style.display = 'inline');
-        }
+        document.getElementById('main-add-btn').style.display = (role === 'AUTHOR') ? 'table' : 'none';
+        document.querySelectorAll('.post-options').forEach(el => el.style.display = (role === 'AUTHOR') ? 'block' : 'none');
     }
 
     function selectRole(role) {
         sessionStorage.setItem('site_role', role);
-        const overlay = document.getElementById('login-overlay');
-        overlay.style.transition = "1s";
-        overlay.style.opacity = "0";
-        setTimeout(() => {
-            overlay.style.display = "none";
-            applyPermissions();
-        }, 1000);
+        document.getElementById('login-overlay').style.display = 'none';
+        applyPermissions();
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    // 2. Логіка меню "Три крапки"
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('dots-btn')) {
+            const menu = e.target.nextElementSibling;
+            const isVisible = menu.style.display === 'block';
+            document.querySelectorAll('.options-content').forEach(m => m.style.display = 'none');
+            menu.style.display = isVisible ? 'none' : 'block';
+            e.stopPropagation();
+        } else {
+            document.querySelectorAll('.options-content').forEach(m => m.style.display = 'none');
+        }
+    });
+
+    // 3. Цифровий фон
+    const canvas = document.getElementById('digital-rain');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const drops = Array(Math.floor(canvas.width/15)).fill(1);
+    function drawRain() {
+        ctx.fillStyle = "rgba(11, 12, 16, 0.1)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f3c200";
+        ctx.font = "15px Oswald";
+        drops.forEach((y, i) => {
+            const text = String.fromCharCode(0x30A0 + Math.random() * 96);
+            ctx.fillText(text, i * 15, y * 15);
+            if (y * 15 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(drawRain, 33);
+
+    // 4. Курсор та Вгору
+    function updateCursor() {
+        document.body.classList.toggle('game-cursor', localStorage.getItem('pubg_cursor') === 'active');
+    }
+    document.getElementById('cursor-trigger').onclick = () => {
+        localStorage.setItem('pubg_cursor', localStorage.getItem('pubg_cursor') === 'active' ? 'inactive' : 'active');
+        updateCursor();
+    };
+    window.onscroll = () => { document.getElementById('back-to-top').style.display = window.scrollY > 300 ? 'flex' : 'none'; };
+    document.getElementById('back-to-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    document.addEventListener('DOMContentLoaded', () => {
         if (sessionStorage.getItem('site_role')) {
-            document.getElementById('login-overlay').style.display = "none";
+            document.getElementById('login-overlay').style.display = 'none';
             applyPermissions();
         }
-
-        // Логіка курсору
-        const trigger = document.getElementById('cursor-trigger');
-        const styleId = 'game-cursor-style';
-        function toggleCursor(enable) {
-            let styleTag = document.getElementById(styleId);
-            if (enable) {
-                if (!styleTag) {
-                    styleTag = document.createElement('style');
-                    styleTag.id = styleId;
-                    styleTag.innerHTML = `* { cursor: crosshair !important; }`;
-                    document.head.appendChild(styleTag);
-                }
-            } else if (styleTag) styleTag.remove();
-        }
-        if (localStorage.getItem('pubg_cursor') === 'active') toggleCursor(true);
-        trigger.onclick = () => {
-            const active = localStorage.getItem('pubg_cursor') === 'active';
-            localStorage.setItem('pubg_cursor', active ? 'inactive' : 'active');
-            toggleCursor(!active);
-        };
+        updateCursor();
     });
 </script>
 </body>

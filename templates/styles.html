@@ -3,121 +3,81 @@
         --primary: #f3c200;
         --bg-dark: #0b0c10;
         --card-bg: rgba(255, 255, 255, 0.03);
-        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Курсор-приціл: ставимо на весь сайт */
-    * {
-        cursor: crosshair !important;
-    }
-
-    /* Ефект ліній монітора */
-    body::after {
-        content: " ";
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
-                    linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
-        background-size: 100% 4px, 3px 100%;
-        pointer-events: none;
-        z-index: 9999;
-        opacity: 0.3;
-    }
+    /* Курсор-приціл */
+    .game-cursor, .game-cursor * { cursor: crosshair !important; }
 
     body {
         background-color: var(--bg-dark);
-        background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
-                          url('https://wstatic-prod.pubg.com/web/static/img/share/pubg-og.jpg');
-        background-size: cover;
-        background-attachment: fixed;
         color: #ffffff;
         font-family: 'Segoe UI', sans-serif;
         margin: 0;
         overflow-x: hidden;
     }
 
-    header {
-        background: rgba(15, 15, 15, 0.98);
-        border-bottom: 4px solid var(--primary);
-        padding: 20px 0;
-        text-align: center;
+    /* Ефект ліній старого монітора */
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px);
+        pointer-events: none;
+        z-index: 1000;
     }
-
-    header h1 a {
-        color: var(--primary);
-        text-decoration: none;
-        font-family: 'Oswald', sans-serif;
-        font-size: 45px;
-        text-transform: uppercase;
-        letter-spacing: 5px;
-    }
-
-    nav a {
-        color: #fff;
-        text-decoration: none;
-        margin: 0 15px;
-        font-family: 'Oswald', sans-serif;
-        text-transform: uppercase;
-        transition: var(--transition);
-    }
-
-    nav a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
 
     .container {
         max-width: 1000px;
         margin: 30px auto;
         padding: 25px;
-        background: rgba(0, 0, 0, 0.75);
+        background: rgba(10, 10, 10, 0.9);
         border: 1px solid #222;
+        position: relative;
+        z-index: 2;
     }
 
     /* Картка посту */
     .pubg-card {
         background: var(--card-bg);
-        border: 1px solid rgba(255, 255, 255, 0.05);
         border-left: 5px solid var(--primary);
         padding: 25px;
         margin-bottom: 30px;
         position: relative;
-        transition: var(--transition);
+        transition: 0.3s;
+    }
+    .pubg-card:hover { background: rgba(243, 194, 0, 0.05); }
+
+    /* Меню видалення */
+    .post-options { position: absolute; top: 15px; right: 15px; display: none; }
+    .dots-btn {
+        background: #000; border: 1px solid var(--primary);
+        color: var(--primary); width: 35px; height: 35px;
+        border-radius: 3px; cursor: pointer; font-size: 20px;
+    }
+    .options-content {
+        display: none; position: absolute; right: 0; top: 40px;
+        background: #111; border: 1px solid var(--primary);
+        min-width: 130px; z-index: 100;
+    }
+    .delete-link {
+        color: #ff4444 !important; padding: 12px;
+        text-decoration: none; display: block;
+        font-weight: bold; font-size: 12px; text-align: center;
     }
 
-    .pubg-card:hover {
-        background: rgba(255, 255, 255, 0.07);
-        transform: translateX(10px);
+    /* Кнопки керування */
+    #back-to-top, #cursor-trigger {
+        position: fixed; right: 20px; z-index: 999;
+        background: #000; border: 1px solid var(--primary);
+        color: var(--primary); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
     }
+    #back-to-top { bottom: 80px; width: 45px; height: 45px; display: none; font-size: 24px; }
+    #cursor-trigger { bottom: 20px; width: 45px; height: 45px; font-size: 20px; }
 
     .add-btn {
-        background: var(--primary);
-        color: #000 !important;
-        padding: 12px 25px;
-        text-decoration: none;
-        font-weight: bold;
-        display: table;
-        margin: 0 auto 30px;
-        font-family: 'Oswald', sans-serif;
-        clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        background: var(--primary); color: #000 !important;
+        padding: 12px 25px; text-decoration: none; font-weight: bold;
+        display: none; margin-bottom: 30px; font-family: 'Oswald';
     }
-    /* Стиль для ігрового режиму курсора */
-    body.game-mode, body.game-mode * {
-    cursor: crosshair !important;
-    }
-
-    /* Стиль для самої кнопки-перемикача */
-    #cursor-trigger {
-    position: fixed;
-    top: 5px;
-    right: 5px;
-    z-index: 10005;
-    opacity: 0.15; /* Ледь помітна */
-    transition: 0.3s;
-    padding: 10px;
-    }
-
-    #cursor-trigger:hover {
-    opacity: 1;
-    filter: drop-shadow(0 0 5px var(--primary));
-    }
-
 </style>
